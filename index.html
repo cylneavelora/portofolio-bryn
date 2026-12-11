@@ -2,8 +2,8 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portal Resmi Profil, Cloud VPS NAT, Telegram Userbot, Bot WhatsApp & Dokumentasi Program Kerja (Proker) Brian Rifqi (Bryn) Periode 2026-2078." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Portal Resmi Profil, Userbot Telegram Auto Share, Cloud VPS NAT, Bot WhatsApp & Dokumentasi Program Kerja (Proker) Brian Rifqi (Bryn) Periode 2026-2078." />
   <title>Profil &amp; Proker — Brian Rifqi (Bryn) | 2026-2078</title>
 
   <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
@@ -62,16 +62,25 @@
       --text-secondary: #D8C7CA;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html, body {
+      width: 100%;
+      max-width: 100%;
       background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main, section, header, footer {
+      max-width: 100%;
     }
 
     /* Ambient Radial Burgundy Glow Backdrop */
@@ -89,7 +98,7 @@
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #120307;
@@ -144,16 +153,18 @@
       will-change: transform;
     }
 
-    .squishy:hover {
-      transform: translateY(-4px) scale(1.018);
-      border-color: var(--border-gold-strong);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.6),
-        0 0 24px rgba(212, 175, 55, 0.16);
+    @media (hover: hover) {
+      .squishy:hover {
+        transform: translateY(-4px) scale(1.015);
+        border-color: var(--border-gold-strong);
+        box-shadow:
+          0 18px 42px rgba(0, 0, 0, 0.6),
+          0 0 24px rgba(212, 175, 55, 0.16);
+      }
     }
 
     .squishy:active {
-      transform: translateY(1px) scale(0.955);
+      transform: translateY(1px) scale(0.96);
       transition-duration: 0.12s;
     }
 
@@ -216,11 +227,14 @@
     }
 
     /* =========================================================================
-       5. DUAL-ROW INFINITE MARQUEE ANIMATIONS
+       5. DUAL-ROW INFINITE MARQUEE ANIMATIONS (MOBILE SAFE)
        ========================================================================= */
     .marquee-viewport {
-      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
     }
 
     .marquee-track-left {
@@ -293,10 +307,10 @@
   <!-- =========================================================================
        LAYER 1 & 2: GLASSMORPHISM SKELETON LOADER + IMMEDIATE FAILSAFE SCRIPT
        ========================================================================= -->
-  <div id="skeleton-loader" class="fixed inset-0 z-50 bg-burgundy-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-5 sm:p-8">
-    <div class="w-full max-w-5xl space-y-6">
+  <div id="skeleton-loader" class="fixed inset-0 z-50 bg-burgundy-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-5xl space-y-5">
       <div class="flex items-center justify-between">
-        <div class="h-10 w-44 rounded-xl skeleton-shimmer"></div>
+        <div class="h-9 w-36 sm:w-44 rounded-xl skeleton-shimmer"></div>
         <div class="hidden sm:flex gap-3">
           <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
           <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
@@ -305,16 +319,16 @@
       </div>
       <div class="grid lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-7 space-y-4">
-          <div class="h-7 w-60 rounded-full skeleton-shimmer"></div>
-          <div class="h-16 w-4/5 rounded-2xl skeleton-shimmer"></div>
+          <div class="h-7 w-52 sm:w-60 rounded-full skeleton-shimmer"></div>
+          <div class="h-14 sm:h-16 w-4/5 rounded-2xl skeleton-shimmer"></div>
           <div class="h-24 w-full rounded-2xl skeleton-shimmer"></div>
           <div class="h-20 w-full max-w-md rounded-2xl skeleton-shimmer"></div>
         </div>
         <div class="lg:col-span-5 flex justify-center">
-          <div class="aspect-[3/4] w-64 rounded-3xl skeleton-shimmer"></div>
+          <div class="aspect-[3/4] w-56 sm:w-64 rounded-3xl skeleton-shimmer"></div>
         </div>
       </div>
-      <div class="h-28 w-full rounded-3xl skeleton-shimmer"></div>
+      <div class="h-24 sm:h-28 w-full rounded-3xl skeleton-shimmer"></div>
     </div>
   </div>
   <script>
@@ -341,25 +355,25 @@
   <canvas id="wave-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80"></canvas>
 
   <!-- =========================================================================
-       STICKY EXECUTIVE HEADER NAVIGATION
+       STICKY EXECUTIVE HEADER NAVIGATION (MOBILE OPTIMIZED)
        ========================================================================= -->
-  <header class="sticky top-0 z-40 bg-burgundy-950/85 backdrop-blur-lg border-b border-gold-500/20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-4">
+  <header class="sticky top-0 z-40 w-full bg-burgundy-950/88 backdrop-blur-lg border-b border-gold-500/20">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Brand Logo -->
-      <a href="#profil" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 text-burgundy-950 font-serif font-extrabold text-base flex items-center justify-center shadow-md group-hover:scale-105 transition">
+      <a href="#profil" class="flex items-center gap-2 min-w-0 shrink group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 text-burgundy-950 font-serif font-extrabold text-base flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
           B
         </span>
-        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider gold-gradient-text">
+        <span class="font-serif text-lg sm:text-2xl font-bold tracking-wider gold-gradient-text truncate">
           BRYN.
         </span>
-        <span class="px-2 py-0.5 rounded-md bg-burgundy-800/90 border border-gold-500/30 font-mono text-[11px] text-gold-300">
+        <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-burgundy-800/90 border border-gold-500/30 font-mono text-[11px] text-gold-300 shrink-0">
           2026-2078
         </span>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-xs xl:text-sm font-medium text-stone-300">
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-xs xl:text-sm font-medium text-stone-300">
         <a href="#profil" class="hover:text-gold-300 transition-colors">Profil</a>
         <a href="#telemetri" class="hover:text-gold-300 transition-colors">Lokasi &amp; Cuaca</a>
         <a href="#teknologi" class="hover:text-gold-300 transition-colors">Stack &amp; AI</a>
@@ -370,11 +384,11 @@
       </nav>
 
       <!-- Action CTA + Mobile Menu Button -->
-      <div class="flex items-center gap-2.5">
-        <a href="#hubungi" class="squishy px-4 py-2 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-burgundy-950 font-bold text-xs sm:text-sm shadow-lg shadow-gold-500/15">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#hubungi" class="squishy px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-burgundy-950 font-bold text-xs sm:text-sm shadow-lg shadow-gold-500/15 whitespace-nowrap">
           Hubungi Bryn
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" class="squishy lg:hidden p-2 rounded-xl glass-card text-gold-300">
+        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" class="squishy lg:hidden p-2 rounded-xl glass-card text-gold-300 shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -383,7 +397,7 @@
     </div>
 
     <!-- Mobile Collapsible Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-gold-500/15 bg-burgundy-950/95 px-5 py-4 space-y-2.5 text-sm">
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gold-500/15 bg-burgundy-950/95 px-4 py-3.5 space-y-2 text-sm">
       <a href="#profil" class="mobile-nav-link block py-1.5 text-stone-200 hover:text-gold-400">Profil &amp; Musik</a>
       <a href="#telemetri" class="mobile-nav-link block py-1.5 text-stone-200 hover:text-gold-400">Lokasi &amp; Cuaca Realtime</a>
       <a href="#teknologi" class="mobile-nav-link block py-1.5 text-stone-200 hover:text-gold-400">Stack &amp; Model AI</a>
@@ -397,41 +411,41 @@
   <!-- =========================================================================
        MAIN CONTENT CONTAINER
        ========================================================================= -->
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-24 space-y-16 sm:space-y-20">
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-3.5 sm:px-6 pt-6 sm:pt-12 pb-20 sm:pb-24 space-y-12 sm:space-y-20 overflow-hidden">
 
     <!-- =======================================================================
          SECTION 1: HERO PROFILE, AUDIO SOUNDSCAPE & 3:4 PORTRAIT FRAME (#profil)
          ======================================================================= -->
-    <section id="profil" class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <section id="profil" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
       <!-- Left Column: Editorial Bio & Interactive Music Player -->
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-burgundy-800/85 border border-gold-500/35 text-xs font-mono text-gold-300 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
-          <span>Profil &amp; Dokumentasi Proker &bull; 2026-2078</span>
+      <div class="lg:col-span-7 min-w-0 w-full space-y-5 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-burgundy-800/85 border border-gold-500/35 text-[11px] sm:text-xs font-mono text-gold-300 shadow-sm max-w-full">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping shrink-0"></span>
+          <span class="truncate">Profil &amp; Dokumentasi Proker &bull; 2026-2078</span>
         </div>
 
         <div class="space-y-2">
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] break-words">
             Brian Rifqi
-            <span class="block italic font-semibold gold-gradient-text text-3xl sm:text-4xl lg:text-[42px] mt-1">
+            <span class="block italic font-semibold gold-gradient-text text-2xl sm:text-4xl lg:text-[42px] mt-1">
               (Bryn)
             </span>
           </h1>
-          <p class="font-mono text-xs sm:text-sm text-gold-400/90 tracking-wide">
-            Telegram Userbot Architect &bull; Cloud VPS NAT Provider &bull; WhatsApp Bot Automation
+          <p class="font-mono text-xs sm:text-sm text-gold-400/90 tracking-wide leading-relaxed">
+            Telegram Userbot Auto Share &bull; Cloud VPS NAT Provider &bull; WhatsApp Bot Automation
           </p>
         </div>
 
         <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-          Selamat datang di portal resmi <strong class="text-white font-semibold">Brian Rifqi (Bryn)</strong>. Saya berfokus pada rekayasa otomasi lintas platform melalui <span class="text-gold-300 font-medium">Telegram Userbot</span> dan <span class="text-gold-300 font-medium">Bot WhatsApp</span>, penyediaan server virtual <span class="text-gold-300 font-medium">Cloud VPS NAT</span> berperforma tinggi, serta pengelolaan dokumentasi Program Kerja (Proker) jangka panjang untuk periode <span class="font-mono text-gold-400 font-semibold">2026-2078</span>.
+          Selamat datang di portal resmi <strong class="text-white font-semibold">Brian Rifqi (Bryn)</strong>. Saya berfokus pada layanan otomasi <span class="text-gold-300 font-medium">Telegram Userbot Auto Share &amp; Promosi Per-User</span>, <span class="text-gold-300 font-medium">Bot WhatsApp</span>, penyediaan server virtual <span class="text-gold-300 font-medium">Cloud VPS NAT</span> berperforma tinggi, serta pengelolaan dokumentasi Program Kerja (Proker) jangka panjang periode <span class="font-mono text-gold-400 font-semibold">2026-2078</span>.
         </p>
 
-        <!-- Interactive Music / Audio Player Widget -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 max-w-xl space-y-3.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3.5 min-w-0">
+        <!-- Interactive Music / Audio Player Widget (Mobile Responsive) -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 w-full max-w-xl space-y-3.5">
+          <div class="flex items-center justify-between gap-3 min-w-0">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
               <button id="audio-toggle-btn" type="button" aria-label="Putar atau Jeda Musik"
-                class="squishy w-12 h-12 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 text-burgundy-950 flex items-center justify-center shadow-lg shrink-0">
+                class="squishy w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 text-burgundy-950 flex items-center justify-center shadow-lg shrink-0">
                 <svg id="audio-icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5v14l11-7z" />
                 </svg>
@@ -440,10 +454,10 @@
                 </svg>
               </button>
 
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-mono uppercase tracking-widest text-gold-400">Bryn Soundscape</span>
-                  <div id="audio-equalizer" class="flex items-end gap-0.5 h-5">
+                  <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-gold-400 truncate">Bryn Soundscape</span>
+                  <div id="audio-equalizer" class="flex items-end gap-0.5 h-4 shrink-0">
                     <span class="eq-bar"></span>
                     <span class="eq-bar"></span>
                     <span class="eq-bar"></span>
@@ -451,16 +465,16 @@
                     <span class="eq-bar"></span>
                   </div>
                 </div>
-                <p id="audio-track-title" class="text-sm font-semibold text-white truncate">
+                <p id="audio-track-title" class="text-xs sm:text-sm font-semibold text-white truncate">
                   Soundtrack Profil — Brian Rifqi (Bryn)
                 </p>
                 <p id="audio-status-text" class="text-[11px] font-mono text-stone-400 truncate">
-                  Siap diputar &bull; Klik Play atau unggah MP3 lokal
+                  Siap diputar &bull; Klik tombol Play
                 </p>
               </div>
             </div>
 
-            <label class="squishy cursor-pointer px-3 py-2 rounded-xl bg-burgundy-900/90 border border-gold-500/35 text-xs font-mono text-gold-300 hover:bg-gold-500/10 shrink-0">
+            <label class="squishy cursor-pointer px-2.5 sm:px-3 py-2 rounded-xl bg-burgundy-900/90 border border-gold-500/35 text-[11px] sm:text-xs font-mono text-gold-300 hover:bg-gold-500/10 shrink-0 whitespace-nowrap">
               <span>Pilih MP3</span>
               <input id="audio-upload-input" type="file" accept="audio/*" class="hidden" />
             </label>
@@ -473,33 +487,31 @@
             </div>
             <div class="flex items-center justify-between text-[11px] font-mono text-stone-400">
               <span id="audio-time-current">00:00</span>
-              <span id="audio-time-total">Ambient Loop</span>
+              <span id="audio-time-total">Audio Profil</span>
             </div>
           </div>
 
-          <!-- ===============================================================
-               [PENANDA 1] TEMPEL URL MUSIK / AUDIO MP3 ANDA DI ATRIBUT src INI:
-               =============================================================== -->
+          <!-- URL MUSIK / AUDIO MP3 -->
           <audio id="bg-audio" src="https://files.catbox.moe/6opnop.mp3" preload="none" loop></audio>
         </div>
 
         <!-- Hero Quick CTA Buttons -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#layanan" class="squishy px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-burgundy-950 font-bold text-xs sm:text-sm shadow-md">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <a href="#layanan" class="squishy px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-burgundy-950 font-bold text-xs sm:text-sm shadow-md">
             Eksplorasi Layanan
           </a>
-          <a href="#proker" class="squishy px-5 py-3 rounded-xl glass-card text-gold-300 font-semibold text-xs sm:text-sm">
+          <a href="#proker" class="squishy px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl glass-card text-gold-300 font-semibold text-xs sm:text-sm">
             Roadmap Proker 2026-2078
           </a>
-          <a href="#hubungi" class="squishy px-5 py-3 rounded-xl glass-card text-stone-200 hover:text-gold-300 font-medium text-xs sm:text-sm">
+          <a href="#hubungi" class="squishy px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl glass-card text-stone-200 hover:text-gold-300 font-medium text-xs sm:text-sm">
             Kontak &amp; Channel
           </a>
         </div>
       </div>
 
-      <!-- Right Column: Ornate 3:4 Portrait Photo Frame -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="squishy glass-card p-4 rounded-[28px] w-full max-w-[330px] relative">
+      <!-- Right Column: Ornate 3:4 Portrait Photo Frame (Owner-Only, No Public Upload Button) -->
+      <div class="lg:col-span-5 min-w-0 w-full flex justify-center">
+        <div class="squishy glass-card p-3.5 sm:p-4 rounded-[28px] w-full max-w-[300px] sm:max-w-[330px] relative">
           <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-burgundy-800 to-burgundy-950 border border-gold-500/35 shadow-inner">
             <!-- Ornate Gold Corner Filigree Brackets -->
             <span class="portrait-corner tl"></span>
@@ -507,9 +519,7 @@
             <span class="portrait-corner bl"></span>
             <span class="portrait-corner br"></span>
 
-            <!-- ===============================================================
-                 [PENANDA 2] TEMPEL URL FOTO PROFIL 3:4 ANDA DI ATRIBUT src INI:
-                 =============================================================== -->
+            <!-- FOTO PROFIL 3:4 (HANYA DAPAT DIUBAH PEMILIK WEBSITE DI KODE) -->
             <img
               id="brian-photo"
               src="https://files.catbox.moe/p9bu9m.jpg"
@@ -518,21 +528,14 @@
               onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
             />
 
-            <!-- Monogram Fallback (Muncul otomatis jika URL foto belum diisi) -->
+            <!-- Monogram Fallback -->
             <div id="photo-fallback" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-burgundy-800/90 via-burgundy-900 to-burgundy-950">
               <div class="w-24 h-24 rounded-full border-2 border-gold-500/45 bg-burgundy-950/70 flex items-center justify-center shadow-xl mb-3">
                 <span class="font-serif text-4xl font-extrabold gold-gradient-text">BR</span>
               </div>
               <p class="font-serif text-lg font-bold text-white">Brian Rifqi</p>
-              <span class="text-[11px] font-mono text-gold-300/85 mt-1">Bingkai Potret 3:4</span>
-              <span class="text-[10px] font-mono text-stone-400 mt-1">Isi URL foto atau klik Ganti Foto</span>
+              <span class="text-[11px] font-mono text-gold-300/85 mt-1">Potret Resmi 3:4</span>
             </div>
-
-            <!-- Local Preview Upload Button -->
-            <label class="squishy cursor-pointer absolute bottom-3.5 right-3.5 z-20 px-3 py-1.5 rounded-xl bg-burgundy-950/85 backdrop-blur-md border border-gold-500/45 text-xs font-mono text-gold-300 shadow-lg">
-              <span>Ganti Foto</span>
-              <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
-            </label>
           </div>
 
           <div class="mt-3.5 px-1.5 flex items-center justify-between text-xs font-mono">
@@ -546,28 +549,28 @@
     <!-- =======================================================================
          SECTION 2: REALTIME TELEMETRY DASHBOARD — TIME, DATE, LOCATION & WEATHER
          ======================================================================= -->
-    <section id="telemetri" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+    <section id="telemetri" class="glass-card rounded-3xl p-4 sm:p-7 space-y-5 w-full min-w-0">
       <!-- Top Bar: Granular Location Header + Search & GPS Controls -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-gold-500/15">
-        <div class="space-y-1">
+        <div class="space-y-1 min-w-0">
           <div class="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-gold-400">
-            <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
               <circle cx="12" cy="11" r="2.2" />
             </svg>
             <span>Telemetri Lokasi &amp; Cuaca Realtime</span>
           </div>
-          <h2 id="location-display" class="font-serif text-lg sm:text-xl font-bold text-white">
+          <h2 id="location-display" class="font-serif text-base sm:text-xl font-bold text-white break-words">
             Desa Campurejo, Kec. Panceng, Kab. Gresik, Jawa Timur
           </h2>
-          <p id="location-coords" class="text-[11px] font-mono text-stone-400">
+          <p id="location-coords" class="text-[11px] font-mono text-stone-400 break-words">
             Koordinat: -6.9150° LS, 112.4630° BT &bull; Sumber: Open-Meteo Telemetry
           </p>
         </div>
 
         <!-- Search Input + GPS Button -->
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="relative flex-1 sm:flex-initial">
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+          <div class="relative flex-1 sm:flex-initial min-w-[180px]">
             <input
               id="city-search-input"
               type="text"
@@ -575,10 +578,10 @@
               class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl bg-burgundy-950/90 border border-gold-500/30 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-gold-400"
             />
           </div>
-          <button id="city-search-btn" type="button" class="squishy px-4 py-2.5 rounded-xl bg-gold-500 text-burgundy-950 font-bold text-xs">
+          <button id="city-search-btn" type="button" class="squishy px-3.5 sm:px-4 py-2.5 rounded-xl bg-gold-500 text-burgundy-950 font-bold text-xs shrink-0">
             Cari Lokasi
           </button>
-          <button id="gps-detect-btn" type="button" class="squishy px-3.5 py-2.5 rounded-xl bg-burgundy-900 border border-gold-500/40 text-gold-300 font-mono text-xs flex items-center gap-1.5">
+          <button id="gps-detect-btn" type="button" class="squishy px-3 sm:px-3.5 py-2.5 rounded-xl bg-burgundy-900 border border-gold-500/40 text-gold-300 font-mono text-xs flex items-center gap-1.5 shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="3" />
               <path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3" />
@@ -615,24 +618,24 @@
       </div>
 
       <!-- 4 Telemetry Metric Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         <!-- Card 1: Live Digital Clock -->
-        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between">
+        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between min-w-0">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono uppercase tracking-wider text-stone-400">Jam Realtime</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           </div>
-          <div id="live-clock" class="font-mono text-2xl sm:text-[26px] font-bold gold-gradient-text mt-2">
+          <div id="live-clock" class="font-mono text-xl sm:text-[25px] font-bold gold-gradient-text mt-2">
             00:00:00 WIB
           </div>
           <span id="live-tz-detail" class="text-[11px] font-mono text-stone-400 mt-1">Zona Waktu Indonesia Barat</span>
         </div>
 
         <!-- Card 2: Full Indonesian Day, Date, Month & Year -->
-        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between">
+        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between min-w-0">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono uppercase tracking-wider text-stone-400">Hari, Tanggal &amp; Tahun</span>
-            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="18" rx="2" />
               <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
@@ -644,12 +647,12 @@
         </div>
 
         <!-- Card 3: Air Temperature & Feels Like -->
-        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
+        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-mono uppercase tracking-wider text-stone-400">Suhu Udara</span>
             <span id="weather-feels-like" class="text-[11px] font-mono text-gold-300">Terasa 32°C</span>
           </div>
-          <div class="flex items-baseline gap-2.5 mt-2">
+          <div class="flex items-baseline gap-2.5 mt-2 flex-wrap">
             <span id="weather-temp" class="font-mono text-2xl sm:text-3xl font-bold text-white">29°C</span>
             <span id="weather-humidity" class="text-xs font-mono text-stone-300">Kelembapan 74%</span>
           </div>
@@ -657,10 +660,10 @@
         </div>
 
         <!-- Card 4: Weather Condition & Custom SVG Icon -->
-        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between">
+        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between min-w-0">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono uppercase tracking-wider text-stone-400">Cuaca Saat Ini</span>
-            <div id="weather-icon-box" class="text-gold-400">
+            <div id="weather-icon-box" class="text-gold-400 shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4" />
                 <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
@@ -678,10 +681,10 @@
     <!-- =======================================================================
          SECTION 3: DUAL-ROW INFINITE MARQUEE — LANGUAGES, CLOUD & AI MODELS
          ======================================================================= -->
-    <section id="teknologi" class="space-y-6">
-      <div class="text-center space-y-2">
+    <section id="teknologi" class="space-y-5 w-full min-w-0 overflow-hidden">
+      <div class="text-center space-y-2 px-2">
         <span class="text-xs font-mono uppercase tracking-[0.22em] text-gold-400">Ekosistem Teknologi &amp; AI</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">
           Stack Pengembangan, Cloud Hosting &amp; Model AI
         </h2>
         <p class="text-xs sm:text-sm text-stone-400 max-w-xl mx-auto">
@@ -689,55 +692,93 @@
         </p>
       </div>
 
-      <div class="marquee-viewport space-y-3.5 py-2 overflow-hidden">
+      <div class="marquee-viewport space-y-3.5 py-2">
         <!-- Row 1: Programming Languages, Databases & Cloud Hosting -->
-        <div id="marquee-row-1" class="marquee-track-left gap-3.5"></div>
+        <div id="marquee-row-1" class="marquee-track-left gap-3 sm:gap-3.5"></div>
         <!-- Row 2: AI Models & Search Engines -->
-        <div id="marquee-row-2" class="marquee-track-right gap-3.5"></div>
+        <div id="marquee-row-2" class="marquee-track-right gap-3 sm:gap-3.5"></div>
       </div>
     </section>
 
     <!-- =======================================================================
          SECTION 4: CORE SERVICES & SPECIFICATION MODALS (#layanan)
+         4 KARTU SIMETRIS TERMASUK USERBOT TELEGRAM AUTO SHARE PER-USER
          ======================================================================= -->
-    <section id="layanan" class="space-y-8">
-      <div class="text-center space-y-2">
+    <section id="layanan" class="space-y-7 w-full min-w-0">
+      <div class="text-center space-y-2 px-2">
         <span class="text-xs font-mono uppercase tracking-[0.22em] text-gold-400">Keahlian &amp; Solusi Utama</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">
           Layanan Infrastruktur &amp; Otomasi
         </h2>
+        <p class="text-xs sm:text-sm text-stone-400 max-w-xl mx-auto">
+          Ketuk setiap kartu layanan untuk melihat detail fitur, arsitektur sistem, dan spesifikasi teknisnya.
+        </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <!-- Service 01: Telegram Userbot -->
-        <article onclick="openServiceModal(0)" class="squishy cursor-pointer glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Service 01: Userbot Telegram Auto Share & Promosi Per-User -->
+        <article onclick="openServiceModal(0)" class="squishy cursor-pointer glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between space-y-6 min-w-0 border-gold-500/40">
           <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-xs">01 / TELEGRAM</span>
-              <div class="w-10 h-10 rounded-xl bg-[#229ED9]/20 border border-[#229ED9]/40 flex items-center justify-center text-[#29B6F6]">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-gold-500/20 border border-gold-400/45 text-gold-300 font-mono text-[11px] sm:text-xs font-semibold">
+                01 / UBOT AUTO SHARE
+              </span>
+              <!-- Telegram App Icon + Broadcast Badge -->
+              <div class="relative w-11 h-11 rounded-xl bg-[#229ED9]/20 border border-[#229ED9]/45 flex items-center justify-center text-[#29B6F6] shrink-0">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.06.02.21 0 .33z" />
+                </svg>
+                <span class="w-4 h-4 rounded-full bg-gold-500 text-burgundy-950 flex items-center justify-center absolute -bottom-1 -right-1 shadow">
+                  <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1l5 3V6L5 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Userbot Telegram Auto Share &amp; Promosi</h3>
+            <p class="text-sm text-stone-300 leading-relaxed">
+              Layanan Userbot Telegram berbasis sistem <strong class="text-gold-300 font-medium">per-user</strong> (serupa Bot WhatsApp namun berjalan langsung pada akun Telegram pengguna) untuk <span class="text-gold-300">auto-share produk, promosi otomatis ke ratusan grup/channel</span>, manajemen blacklist, serta penjadwalan pintar anti-limit.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between gap-2 text-xs font-mono text-gold-400">
+            <span class="truncate">Auto Share &bull; Per-User &bull; Anti-Flood</span>
+            <span class="shrink-0">Detail Spesifikasi &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Service 02: Custom Telegram Userbot & AI Automation -->
+        <article onclick="openServiceModal(1)" class="squishy cursor-pointer glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between space-y-6 min-w-0">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-[11px] sm:text-xs">
+                02 / TELEGRAM SYSTEM
+              </span>
+              <div class="w-11 h-11 rounded-xl bg-[#229ED9]/20 border border-[#229ED9]/40 flex items-center justify-center text-[#29B6F6] shrink-0">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.06.02.21 0 .33z" />
                 </svg>
               </div>
             </div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Telegram Userbot &amp; Otomasi</h3>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Custom Telegram Userbot &amp; AI</h3>
             <p class="text-sm text-stone-300 leading-relaxed">
-              Pengembangan sistem userbot Telegram modular berbasis Python Telethon dengan persistensi database MongoDB, integrasi multi-API AI (Gemini, GPT, Groq), serta kontrol penuh melalui panel Pterodactyl.
+              Pengembangan script userbot Telegram modular berbasis Python Telethon dengan persistensi database MongoDB per-user, integrasi multi-API AI (Gemini, GPT, Groq), serta kontrol penuh melalui panel Pterodactyl.
             </p>
           </div>
-          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs font-mono text-gold-400">
-            <span>Python &bull; Telethon &bull; MongoDB</span>
-            <span>Detail Spesifikasi &rarr;</span>
+          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between gap-2 text-xs font-mono text-gold-400">
+            <span class="truncate">Python &bull; Telethon &bull; MongoDB</span>
+            <span class="shrink-0">Detail Spesifikasi &rarr;</span>
           </div>
         </article>
 
-        <!-- Service 02: Cloud VPS NAT -->
-        <article onclick="openServiceModal(1)" class="squishy cursor-pointer glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+        <!-- Service 03: Cloud VPS NAT -->
+        <article onclick="openServiceModal(2)" class="squishy cursor-pointer glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between space-y-6 min-w-0">
           <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-xs">02 / CLOUD VPS</span>
-              <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-[11px] sm:text-xs">
+                03 / CLOUD VPS
+              </span>
+              <div class="w-11 h-11 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-300 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <rect x="3" y="4" width="18" height="6" rx="1.5" />
                   <rect x="3" y="14" width="18" height="6" rx="1.5" />
                   <circle cx="7" cy="7" r="1" fill="currentColor" />
@@ -747,34 +788,36 @@
             </div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Penyedia Cloud VPS NAT &amp; Hosting</h3>
             <p class="text-sm text-stone-300 leading-relaxed">
-              Penyediaan server virtual Cloud VPS NAT dengan alokasi port forwarding fleksibel, penyimpanan NVMe berkecepatan tinggi, dan uptime stabil 24/7 untuk hosting bot maupun aplikasi backend.
+              Penyediaan server virtual Cloud VPS NAT dengan alokasi port forwarding fleksibel, penyimpanan NVMe berkecepatan tinggi, dan uptime stabil 24/7 untuk hosting bot Telegram, bot WhatsApp, maupun aplikasi backend.
             </p>
           </div>
-          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs font-mono text-gold-400">
-            <span>NAT Port &bull; NVMe &bull; 99.9% SLA</span>
-            <span>Detail Spesifikasi &rarr;</span>
+          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between gap-2 text-xs font-mono text-gold-400">
+            <span class="truncate">NAT Port &bull; NVMe &bull; 99.9% SLA</span>
+            <span class="shrink-0">Detail Spesifikasi &rarr;</span>
           </div>
         </article>
 
-        <!-- Service 03: Bot WhatsApp & Sistem Proker -->
-        <article onclick="openServiceModal(2)" class="squishy cursor-pointer glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+        <!-- Service 04: Bot WhatsApp & Sistem Proker -->
+        <article onclick="openServiceModal(3)" class="squishy cursor-pointer glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between space-y-6 min-w-0">
           <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-xs">03 / WHATSAPP</span>
-              <div class="w-10 h-10 rounded-xl bg-[#25D366]/20 border border-[#25D366]/40 flex items-center justify-center text-[#25D366]">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-[11px] sm:text-xs">
+                04 / WHATSAPP
+              </span>
+              <div class="w-11 h-11 rounded-xl bg-[#25D366]/20 border border-[#25D366]/40 flex items-center justify-center text-[#25D366] shrink-0">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
                 </svg>
               </div>
             </div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Bot WhatsApp &amp; Sistem Proker</h3>
             <p class="text-sm text-stone-300 leading-relaxed">
-              Otomasi bot WhatsApp Multi-Device untuk asisten percakapan berbasis AI, layanan informasi komunitas otomatis, serta manajemen arsip program kerja periode 2026-2078.
+              Otomasi bot WhatsApp Multi-Device untuk asisten percakapan berbasis AI, layanan informasi komunitas otomatis, auto-responder produk, serta manajemen arsip program kerja periode 2026-2078.
             </p>
           </div>
-          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs font-mono text-gold-400">
-            <span>Multi-Device &bull; AI API &bull; Proker</span>
-            <span>Detail Spesifikasi &rarr;</span>
+          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between gap-2 text-xs font-mono text-gold-400">
+            <span class="truncate">Multi-Device &bull; AI API &bull; Proker</span>
+            <span class="shrink-0">Detail Spesifikasi &rarr;</span>
           </div>
         </article>
       </div>
@@ -783,7 +826,7 @@
     <!-- =======================================================================
          SECTION 5: LONG-TERM PROKER ROADMAP (2026-2078) (#proker)
          ======================================================================= -->
-    <section id="proker" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+    <section id="proker" class="glass-card rounded-3xl p-5 sm:p-8 space-y-6 w-full min-w-0">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold-500/15 pb-5">
         <div>
           <span class="text-xs font-mono uppercase tracking-[0.22em] text-gold-400">Peta Jalan Strategis</span>
@@ -796,16 +839,16 @@
         </span>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5 min-w-0">
           <span class="text-xs font-mono text-gold-400 font-semibold">FASE I &bull; 2026–2035</span>
           <h3 class="font-serif text-lg font-bold text-white">Fondasi Otomasi &amp; Cloud NAT</h3>
           <p class="text-xs text-stone-300 leading-relaxed">
-            Konsolidasi layanan Cloud VPS NAT, ekspansi ekosistem Telegram Userbot &amp; Bot WhatsApp terintegrasi multi-AI.
+            Konsolidasi layanan Cloud VPS NAT, ekspansi ekosistem Telegram Userbot Auto Share &amp; Bot WhatsApp terintegrasi multi-AI.
           </p>
         </div>
 
-        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5">
+        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5 min-w-0">
           <span class="text-xs font-mono text-gold-400 font-semibold">FASE II &bull; 2036–2050</span>
           <h3 class="font-serif text-lg font-bold text-white">Orkestrasi Agen AI Mandiri</h3>
           <p class="text-xs text-stone-300 leading-relaxed">
@@ -813,7 +856,7 @@
           </p>
         </div>
 
-        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5">
+        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5 min-w-0">
           <span class="text-xs font-mono text-gold-400 font-semibold">FASE III &bull; 2051–2065</span>
           <h3 class="font-serif text-lg font-bold text-white">Infrastruktur Terdistribusi</h3>
           <p class="text-xs text-stone-300 leading-relaxed">
@@ -821,7 +864,7 @@
           </p>
         </div>
 
-        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5">
+        <div class="squishy glass-subcard rounded-2xl p-5 space-y-2.5 min-w-0">
           <span class="text-xs font-mono text-gold-400 font-semibold">FASE IV &bull; 2066–2078</span>
           <h3 class="font-serif text-lg font-bold text-white">Arsip &amp; Keberlanjutan Sistem</h3>
           <p class="text-xs text-stone-300 leading-relaxed">
@@ -834,7 +877,7 @@
     <!-- =======================================================================
          SECTION 6: INTERACTIVE STOCK-STYLE PERFORMANCE CHART (#statistik)
          ======================================================================= -->
-    <section id="statistik" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+    <section id="statistik" class="glass-card rounded-3xl p-5 sm:p-8 space-y-6 w-full min-w-0">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <span class="text-xs font-mono uppercase tracking-[0.22em] text-gold-400">Analitik &amp; Telemetri Sistem</span>
@@ -845,57 +888,57 @@
 
         <!-- Metric Selector Tabs -->
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="selectChartMetric(0)" class="chart-tab squishy px-4 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-burgundy-950 font-bold text-xs">
+          <button type="button" onclick="selectChartMetric(0)" class="chart-tab squishy px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-burgundy-950 font-bold text-xs">
             Uptime Cloud VPS NAT
           </button>
-          <button type="button" onclick="selectChartMetric(1)" class="chart-tab squishy px-4 py-2 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 font-medium text-xs">
+          <button type="button" onclick="selectChartMetric(1)" class="chart-tab squishy px-3.5 sm:px-4 py-2 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 font-medium text-xs">
             Traffic Bot Telegram &amp; WA
           </button>
-          <button type="button" onclick="selectChartMetric(2)" class="chart-tab squishy px-4 py-2 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 font-medium text-xs">
+          <button type="button" onclick="selectChartMetric(2)" class="chart-tab squishy px-3.5 sm:px-4 py-2 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 font-medium text-xs">
             Indeks Proker 2026-2078
           </button>
         </div>
       </div>
 
       <!-- Chart Canvas Container with Interactive Hover Tooltip -->
-      <div id="chart-container" class="relative w-full h-60 sm:h-72 bg-burgundy-950/75 rounded-2xl p-4 sm:p-6 border border-gold-500/20">
-        <svg id="stock-chart" viewBox="0 0 700 210" class="w-full h-full overflow-visible"></svg>
+      <div id="chart-container" class="relative w-full h-56 sm:h-72 bg-burgundy-950/75 rounded-2xl p-3 sm:p-6 border border-gold-500/20 overflow-hidden">
+        <svg id="stock-chart" viewBox="0 0 700 210" preserveAspectRatio="none" class="w-full h-full"></svg>
 
         <!-- Hover Crosshair Tooltip -->
-        <div id="chart-tooltip" class="hidden pointer-events-none absolute z-20 px-3.5 py-2 rounded-xl bg-burgundy-900/95 border border-gold-400/60 shadow-xl text-xs font-mono">
+        <div id="chart-tooltip" class="hidden pointer-events-none absolute z-20 px-3 py-2 rounded-xl bg-burgundy-900/95 border border-gold-400/60 shadow-xl text-xs font-mono">
           <div id="tooltip-label" class="text-gold-300 font-semibold">Periode</div>
           <div id="tooltip-value" class="text-white text-sm font-bold mt-0.5">0</div>
         </div>
       </div>
 
       <!-- 3 Executive KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="glass-subcard rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-stone-400">AVAILABILITY VPS NAT</span>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+        <div class="glass-subcard rounded-2xl p-4 flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <span class="text-[11px] font-mono text-stone-400 block truncate">AVAILABILITY VPS NAT</span>
             <p class="font-mono text-xl font-bold text-gold-400 mt-0.5">99.94%</p>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px]">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] shrink-0">
             +0.42% SLA
           </span>
         </div>
 
-        <div class="glass-subcard rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-stone-400">EKSEKUSI PERINTAH BOT</span>
+        <div class="glass-subcard rounded-2xl p-4 flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <span class="text-[11px] font-mono text-stone-400 block truncate">EKSEKUSI PERINTAH BOT</span>
             <p class="font-mono text-xl font-bold text-white mt-0.5">148.2K / bln</p>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-[11px]">
+          <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-[11px] shrink-0">
             Aktif 24/7
           </span>
         </div>
 
-        <div class="glass-subcard rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono text-stone-400">SIKLUS PROGRAM KERJA</span>
+        <div class="glass-subcard rounded-2xl p-4 flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <span class="text-[11px] font-mono text-stone-400 block truncate">SIKLUS PROGRAM KERJA</span>
             <p class="font-mono text-xl font-bold text-gold-300 mt-0.5">2026–2078</p>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-burgundy-800 border border-gold-500/30 text-gold-300 font-mono text-[11px]">
+          <span class="px-2.5 py-1 rounded-lg bg-burgundy-800 border border-gold-500/30 text-gold-300 font-mono text-[11px] shrink-0">
             4 Fase Utama
           </span>
         </div>
@@ -904,12 +947,11 @@
 
     <!-- =======================================================================
          SECTION 7: DIRECT-REDIRECT CONTACT, SOCIAL MEDIA & INFORMATION CHANNELS
-         (7 KARTU INTERAKTIF DENGAN IKON RESMI)
          ======================================================================= -->
-    <section id="hubungi" class="space-y-8">
-      <div class="text-center space-y-2">
+    <section id="hubungi" class="space-y-7 w-full min-w-0">
+      <div class="text-center space-y-2 px-2">
         <span class="text-xs font-mono uppercase tracking-[0.22em] text-gold-400">Koneksi Langsung &amp; Komunitas</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">
           Kontak, Sosial Media &amp; Channel Informasi
         </h2>
         <p class="text-xs sm:text-sm text-stone-400 max-w-xl mx-auto">
@@ -917,122 +959,101 @@
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- ===================================================================
-             [PENANDA 3] KARTU 1: AKUN TELEGRAM PERSONAL
-             Ganti "ISI_USERNAME_TELEGRAM" dengan username Anda (tanpa tanda @)
-             =================================================================== -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- KARTU 1: AKUN TELEGRAM PERSONAL -->
         <a id="link-telegram" href="https://t.me/maklumokad" target="_blank" rel="noopener noreferrer"
-          class="squishy glass-card rounded-2xl p-5 flex items-center gap-4">
+          class="squishy glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 min-w-0">
           <div class="w-12 h-12 rounded-xl bg-[#229ED9]/20 border border-[#229ED9]/45 flex items-center justify-center text-[#29B6F6] shrink-0">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.06.02.21 0 .33z" />
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block">Telegram Personal</span>
             <span id="text-telegram" class="font-semibold text-white text-sm sm:text-base block truncate">@maklumokad</span>
           </div>
         </a>
 
-        <!-- ===================================================================
-             [PENANDA 4] KARTU 2: NOMOR WHATSAPP DIRECT
-             Ganti "ISI_NOMOR_WHATSAPP_TANPA_PLUS" (contoh: 9779846808004)
-             =================================================================== -->
+        <!-- KARTU 2: NOMOR WHATSAPP DIRECT -->
         <a id="link-whatsapp" href="https://wa.me/9779846808004" target="_blank" rel="noopener noreferrer"
-          class="squishy glass-card rounded-2xl p-5 flex items-center gap-4">
+          class="squishy glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 min-w-0">
           <div class="w-12 h-12 rounded-xl bg-[#25D366]/20 border border-[#25D366]/45 flex items-center justify-center text-[#25D366] shrink-0">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block">WhatsApp Direct</span>
-            <span id="text-whatsapp" class="font-semibold text-white text-sm sm:text-base block truncate">+ISI_NOMOR_WHATSAPP</span>
+            <span id="text-whatsapp" class="font-semibold text-white text-sm sm:text-base block truncate">+9779846808004</span>
           </div>
         </a>
 
-        <!-- ===================================================================
-             [PENANDA 5] KARTU 3: ALAMAT GMAIL RESMI
-             Ganti "ISI_ALAMAT_GMAIL_ANDA@gmail.com" dengan email Gmail Anda
-             =================================================================== -->
+        <!-- KARTU 3: ALAMAT GMAIL RESMI -->
         <a id="link-gmail" href="mailto:aboutbrynn@gmail.com"
-          class="squishy glass-card rounded-2xl p-5 flex items-center gap-4">
+          class="squishy glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 min-w-0">
           <div class="w-12 h-12 rounded-xl bg-[#EA4335]/20 border border-[#EA4335]/45 flex items-center justify-center text-[#EA4335] shrink-0">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z" />
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block">Gmail Resmi</span>
-            <span id="text-gmail" class="font-semibold text-white text-sm sm:text-base block truncate">ISI_ALAMAT_GMAIL_ANDA@gmail.com</span>
+            <span id="text-gmail" class="font-semibold text-white text-sm sm:text-base block truncate">aboutbrynn@gmail.com</span>
           </div>
         </a>
 
-        <!-- ===================================================================
-             [PENANDA 6] KARTU 4: AKUN INSTAGRAM
-             Ganti "ISI_USERNAME_INSTAGRAM" dengan username IG Anda (tanpa @)
-             =================================================================== -->
+        <!-- KARTU 4: AKUN INSTAGRAM -->
         <a id="link-instagram" href="https://instagram.com/lauampash" target="_blank" rel="noopener noreferrer"
-          class="squishy glass-card rounded-2xl p-5 flex items-center gap-4">
+          class="squishy glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 min-w-0">
           <div class="w-12 h-12 rounded-xl bg-[#E1306C]/20 border border-[#E1306C]/45 flex items-center justify-center text-[#F77737] shrink-0">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block">Instagram</span>
-            <span id="text-instagram" class="font-semibold text-white text-sm sm:text-base block truncate">@ISI_USERNAME_INSTAGRAM</span>
+            <span id="text-instagram" class="font-semibold text-white text-sm sm:text-base block truncate">@lauampash</span>
           </div>
         </a>
 
-        <!-- ===================================================================
-             [PENANDA 7] KARTU 5: AKUN TIKTOK
-             Ganti "ISI_USERNAME_TIKTOK" dengan username TikTok Anda (tanpa @)
-             =================================================================== -->
+        <!-- KARTU 5: AKUN TIKTOK -->
         <a id="link-tiktok" href="https://www.tiktok.com/@cl_lwk" target="_blank" rel="noopener noreferrer"
-          class="squishy glass-card rounded-2xl p-5 flex items-center gap-4">
+          class="squishy glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 min-w-0">
           <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center text-white shrink-0">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block">TikTok</span>
-            <span id="text-tiktok" class="font-semibold text-white text-sm sm:text-base block truncate">@ISI_USERNAME_TIKTOK</span>
+            <span id="text-tiktok" class="font-semibold text-white text-sm sm:text-base block truncate">@cl_lwk</span>
           </div>
         </a>
 
-        <!-- ===================================================================
-             [PENANDA 8] KARTU 6: CHANNEL INFORMASI TELEGRAM
-             Ganti "ISI_USERNAME_CHANNEL_TELEGRAM" (tanpa tanda @)
-             =================================================================== -->
+        <!-- KARTU 6: CHANNEL INFORMASI TELEGRAM -->
         <a id="link-tg-channel" href="https://t.me/abtcylnn" target="_blank" rel="noopener noreferrer"
-          class="squishy glass-card rounded-2xl p-5 flex items-center gap-4 border-gold-500/40">
+          class="squishy glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 border-gold-500/40 min-w-0">
           <div class="w-12 h-12 rounded-xl bg-[#229ED9]/20 border border-gold-400/55 flex items-center justify-center text-gold-300 shrink-0">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.06.02.21 0 .33z" />
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block">Channel Info Telegram</span>
-            <span id="text-tg-channel" class="font-semibold text-white text-sm sm:text-base block truncate">@ISI_USERNAME_CHANNEL_TELEGRAM</span>
+            <span id="text-tg-channel" class="font-semibold text-white text-sm sm:text-base block truncate">@abtcylnn</span>
           </div>
         </a>
 
-        <!-- ===================================================================
-             [PENANDA 9] KARTU 7: SALURAN INFORMASI WHATSAPP
-             Ganti "ISI_URL_SALURAN_WHATSAPP_ANDA" dengan link saluran WhatsApp
-             =================================================================== -->
+        <!-- KARTU 7: SALURAN INFORMASI WHATSAPP -->
         <a id="link-wa-channel" href="https://whatsapp.com/channel/0029VbCXoMTH5JLsKkGFHt2X" target="_blank" rel="noopener noreferrer"
-          class="squishy glass-card rounded-2xl p-5 flex items-center justify-between gap-4 border-gold-500/40 sm:col-span-2 lg:col-span-3">
-          <div class="flex items-center gap-4 min-w-0">
+          class="squishy glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 border-gold-500/40 sm:col-span-2 lg:col-span-3 min-w-0">
+          <div class="flex items-center gap-4 min-w-0 flex-1">
             <div class="w-12 h-12 rounded-xl bg-[#25D366]/20 border border-gold-400/55 flex items-center justify-center text-[#25D366] shrink-0">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
               </svg>
             </div>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block">Saluran Informasi WhatsApp</span>
               <span id="text-wa-channel" class="font-semibold text-white text-sm sm:text-base block truncate">
                 Gabung Saluran Informasi &amp; Pengumuman Resmi Brian Rifqi
@@ -1051,9 +1072,9 @@
   <!-- =========================================================================
        FOOTER
        ========================================================================= -->
-  <footer class="relative z-10 border-t border-gold-500/20 bg-burgundy-950/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-400">
-      <div class="flex items-center gap-2">
+  <footer class="relative z-10 w-full border-t border-gold-500/20 bg-burgundy-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-400 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
         <span class="font-serif font-bold text-base gold-gradient-text">BRYN.</span>
         <span>&copy; 2026-2078 Brian Rifqi (Bryn). All Rights Reserved.</span>
       </div>
@@ -1069,14 +1090,14 @@
        SERVICE SPECIFICATION DETAIL MODAL
        ========================================================================= -->
   <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 border-gold-500/45 shadow-2xl">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-5 sm:p-7 space-y-5 border-gold-500/45 shadow-2xl">
       <div class="flex items-start justify-between gap-4 border-b border-gold-500/15 pb-4">
-        <div>
-          <span id="modal-tag" class="text-[11px] font-mono uppercase tracking-widest text-gold-400">SPESIFIKASI TEKNIS</span>
+        <div class="min-w-0">
+          <span id="modal-tag" class="text-[11px] font-mono uppercase tracking-widest text-gold-400 block">SPESIFIKASI TEKNIS</span>
           <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">Detail Layanan</h3>
         </div>
         <button type="button" onclick="closeServiceModal()" aria-label="Tutup Modal"
-          class="squishy w-9 h-9 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 flex items-center justify-center">
+          class="squishy w-9 h-9 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 flex items-center justify-center shrink-0">
           &#10005;
         </button>
       </div>
@@ -1098,8 +1119,7 @@
        ========================================================================= -->
   <script>
     /* =========================================================================
-       [1] PUSAT PENGATURAN MUDAH (EASY-EDIT CONFIG)
-       Anda dapat mengisi data di bawah ini ATAU langsung pada tag HTML di atas.
+       [1] PUSAT PENGATURAN PEMILIK WEBSITE (OWNER-ONLY CONFIG)
        ========================================================================= */
     const BRYN_CONFIG = {
       photoUrl: 'https://files.catbox.moe/p9bu9m.jpg',
@@ -1115,7 +1135,7 @@
 
     (function applyBrynConfig() {
       try {
-        if (BRYN_CONFIG.photoUrl && !BRYN_CONFIG.photoUrl.includes('ISI_URL_FOTO')) {
+        if (BRYN_CONFIG.photoUrl) {
           const img = document.getElementById('brian-photo');
           if (img) {
             img.src = BRYN_CONFIG.photoUrl;
@@ -1124,40 +1144,40 @@
             if (fb) fb.style.display = 'none';
           }
         }
-        if (BRYN_CONFIG.musicUrl && !BRYN_CONFIG.musicUrl.includes('ISI_URL_MUSIK')) {
+        if (BRYN_CONFIG.musicUrl) {
           const audio = document.getElementById('bg-audio');
           if (audio) audio.src = BRYN_CONFIG.musicUrl;
         }
-        if (BRYN_CONFIG.telegramUser && !BRYN_CONFIG.telegramUser.includes('ISI_USERNAME')) {
+        if (BRYN_CONFIG.telegramUser) {
           const cleanTg = BRYN_CONFIG.telegramUser.replace(/^@/, '');
           document.getElementById('link-telegram').href = 'https://t.me/' + cleanTg;
           document.getElementById('text-telegram').textContent = '@' + cleanTg;
         }
-        if (BRYN_CONFIG.whatsappNumber && !BRYN_CONFIG.whatsappNumber.includes('ISI_NOMOR')) {
+        if (BRYN_CONFIG.whatsappNumber) {
           const cleanWa = BRYN_CONFIG.whatsappNumber.replace(/[^0-9]/g, '');
           document.getElementById('link-whatsapp').href = 'https://wa.me/' + cleanWa;
           document.getElementById('text-whatsapp').textContent = '+' + cleanWa;
         }
-        if (BRYN_CONFIG.gmailAddress && !BRYN_CONFIG.gmailAddress.includes('ISI_ALAMAT')) {
+        if (BRYN_CONFIG.gmailAddress) {
           document.getElementById('link-gmail').href = 'mailto:' + BRYN_CONFIG.gmailAddress;
           document.getElementById('text-gmail').textContent = BRYN_CONFIG.gmailAddress;
         }
-        if (BRYN_CONFIG.instagramUser && !BRYN_CONFIG.instagramUser.includes('ISI_USERNAME')) {
+        if (BRYN_CONFIG.instagramUser) {
           const cleanIg = BRYN_CONFIG.instagramUser.replace(/^@/, '');
           document.getElementById('link-instagram').href = 'https://instagram.com/' + cleanIg;
           document.getElementById('text-instagram').textContent = '@' + cleanIg;
         }
-        if (BRYN_CONFIG.tiktokUser && !BRYN_CONFIG.tiktokUser.includes('ISI_USERNAME')) {
+        if (BRYN_CONFIG.tiktokUser) {
           const cleanTt = BRYN_CONFIG.tiktokUser.replace(/^@/, '');
           document.getElementById('link-tiktok').href = 'https://www.tiktok.com/@' + cleanTt;
           document.getElementById('text-tiktok').textContent = '@' + cleanTt;
         }
-        if (BRYN_CONFIG.telegramChannel && !BRYN_CONFIG.telegramChannel.includes('ISI_USERNAME')) {
+        if (BRYN_CONFIG.telegramChannel) {
           const cleanCh = BRYN_CONFIG.telegramChannel.replace(/^@/, '');
           document.getElementById('link-tg-channel').href = 'https://t.me/' + cleanCh;
           document.getElementById('text-tg-channel').textContent = '@' + cleanCh;
         }
-        if (BRYN_CONFIG.whatsappChannelUrl && !BRYN_CONFIG.whatsappChannelUrl.includes('ISI_URL_SALURAN')) {
+        if (BRYN_CONFIG.whatsappChannelUrl) {
           document.getElementById('link-wa-channel').href = BRYN_CONFIG.whatsappChannelUrl;
         }
       } catch (err) {}
@@ -1279,7 +1299,7 @@
     })();
 
     /* =========================================================================
-       [5] AUDIO SOUNDSCAPE PLAYER + WEB AUDIO FALLBACK + 3:4 PHOTO UPLOAD
+       [5] AUDIO SOUNDSCAPE PLAYER + WEB AUDIO FALLBACK
        ========================================================================= */
     (function initMediaControls() {
       const audio = document.getElementById('bg-audio');
@@ -1328,7 +1348,7 @@
         synthCtx = new AudioCtx();
         const chordNotes = [220.0, 261.63, 329.63, 392.0, 493.88, 329.63];
         let step = 0;
-        statusText.textContent = 'Memutar Ambient Synth Mode (Siap diganti MP3)';
+        statusText.textContent = 'Memutar Ambient Synth Mode';
         timeTotal.textContent = 'Ambient Loop';
 
         synthTimer = setInterval(function () {
@@ -1365,7 +1385,7 @@
       toggleBtn.addEventListener('click', function () {
         if (!isPlaying) {
           const src = audio.getAttribute('src') || '';
-          if (src && !src.includes('ISI_URL_MUSIK')) {
+          if (src) {
             useFallbackSynth = false;
             audio.play()
               .then(function () {
@@ -1414,16 +1434,6 @@
         audio.play().then(function () {
           setPlayingUI(true);
         }).catch(function () {});
-      });
-
-      document.getElementById('photo-upload-input').addEventListener('change', function (e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const img = document.getElementById('brian-photo');
-        img.src = URL.createObjectURL(file);
-        img.style.display = 'block';
-        const fb = document.getElementById('photo-fallback');
-        if (fb) fb.style.display = 'none';
       });
     })();
 
@@ -1738,7 +1748,7 @@
         if (!container) return;
         const cardsHtml = list.map(function (item) {
           return `
-            <div class="squishy px-4 py-2.5 rounded-2xl glass-card flex items-center gap-2.5 whitespace-nowrap">
+            <div class="squishy px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl glass-card flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
               <span style="color: ${item.color}" class="shrink-0">${item.svg}</span>
               <span class="font-mono text-xs sm:text-[13px] font-medium text-stone-100">${item.name}</span>
             </div>
@@ -1752,22 +1762,33 @@
     })();
 
     /* =========================================================================
-       [8] SERVICE DETAIL MODAL HANDLERS
+       [8] SERVICE DETAIL MODAL HANDLERS (4 LAYANAN TERMASUK UBOT AUTO SHARE)
        ========================================================================= */
     const SERVICE_SPECIFICATIONS = [
       {
-        tag: '01 / TELEGRAM USERBOT & AUTOMATION',
-        title: 'Telegram Userbot & Otomasi',
+        tag: '01 / UBOT TELEGRAM AUTO SHARE & PROMOSI',
+        title: 'Userbot Telegram Auto Share & Promosi',
+        body: 'Layanan userbot Telegram dengan sistem manajemen per-user (serupa Bot WhatsApp namun berjalan di akun Telegram masing-masing pengguna) untuk promosi produk otomatis dan auto-share ke banyak grup/channel sekaligus.',
+        specs: [
+          '• Fitur Utama: Auto Share Produk & Promosi Terjadwal Multi-Grup',
+          '• Sistem Akun: Isolasi Session String Per-User + Blacklist Sync',
+          '• Keamanan: Smart Anti-Flood & Jeda Interval Otomatis',
+          '• Kontrol Mudah: Perintah Ringkas & Dukungan Full Setup'
+        ]
+      },
+      {
+        tag: '02 / CUSTOM TELEGRAM USERBOT & AI',
+        title: 'Custom Telegram Userbot & AI',
         body: 'Solusi otomasi akun Telegram berbasis Python Telethon dengan performa tinggi, arsitektur plugin modular, serta integrasi langsung ke berbagai model AI.',
         specs: [
           '• Engine: Python 3.11+ & Telethon AsyncIO',
-          '• Database: MongoDB Atlas / Local Cluster',
+          '• Database: MongoDB Atlas / Local Cluster Per-User',
           '• AI Module: Gemini, GPT-4o, Groq LPU, DeepSeek',
           '• Panel Kontrol: Pterodactyl Egg Custom 24/7'
         ]
       },
       {
-        tag: '02 / CLOUD VPS NAT INFRASTRUCTURE',
+        tag: '03 / CLOUD VPS NAT INFRASTRUCTURE',
         title: 'Penyedia Cloud VPS NAT & Hosting',
         body: 'Layanan server virtual Linux dengan konfigurasi IPv4 NAT port forwarding siap pakai untuk menjalankan bot Telegram, bot WhatsApp, maupun aplikasi backend.',
         specs: [
@@ -1778,9 +1799,9 @@
         ]
       },
       {
-        tag: '03 / WHATSAPP BOT & PROKER SYSTEM',
+        tag: '04 / WHATSAPP BOT & PROKER SYSTEM',
         title: 'Bot WhatsApp & Sistem Proker',
-        body: 'Pengembangan asisten otomatis WhatsApp Multi-Device untuk layanan informasi cepat, integrasi webhook, dan dokumentasi program kerja 2026-2078.',
+        body: 'Pengembangan asisten otomatis WhatsApp Multi-Device untuk layanan informasi cepat, promosi otomatis, integrasi webhook, dan dokumentasi program kerja 2026-2078.',
         specs: [
           '• Protokol: WhatsApp Multi-Device Socket Stabil',
           '• Fitur: Auto-Responder AI, Broadcast Terjadwal & Admin Tools',
@@ -1844,8 +1865,8 @@
       currentMetricIndex = idx;
       document.querySelectorAll('.chart-tab').forEach(function (btn, i) {
         btn.className = i === idx
-          ? 'chart-tab squishy px-4 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-burgundy-950 font-bold text-xs'
-          : 'chart-tab squishy px-4 py-2 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 font-medium text-xs';
+          ? 'chart-tab squishy px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-burgundy-950 font-bold text-xs'
+          : 'chart-tab squishy px-3.5 sm:px-4 py-2 rounded-xl bg-burgundy-900 border border-gold-500/30 text-gold-300 font-medium text-xs';
       });
       drawStockChart();
     }
@@ -1865,8 +1886,8 @@
 
       const width = 700;
       const height = 210;
-      const padLeft = 42;
-      const padRight = 18;
+      const padLeft = 46;
+      const padRight = 20;
       const padTop = 18;
       const padBottom = 28;
       const plotW = width - padLeft - padRight;
@@ -1888,7 +1909,7 @@
         const gVal = (high - (g / 3) * (high - low)).toFixed(1);
         gridHtml += `
           <line x1="${padLeft}" y1="${gy}" x2="${width - padRight}" y2="${gy}" stroke="rgba(212,175,55,0.12)" stroke-dasharray="4 4" />
-          <text x="${padLeft - 8}" y="${gy + 4}" text-anchor="end" fill="#A89498" font-size="10" font-family="JetBrains Mono, monospace">${gVal}</text>
+          <text x="${padLeft - 8}" y="${gy + 4}" text-anchor="end" fill="#A89498" font-size="11" font-family="JetBrains Mono, monospace">${gVal}</text>
         `;
       }
 
@@ -1897,7 +1918,7 @@
       let dotsHtml = '';
       coords.forEach(function (c, i) {
         xAxisHtml += `
-          <text x="${c.x}" y="${height - 6}" text-anchor="middle" fill="#A89498" font-size="10" font-family="JetBrains Mono, monospace">${c.label}</text>
+          <text x="${c.x}" y="${height - 6}" text-anchor="middle" fill="#A89498" font-size="11" font-family="JetBrains Mono, monospace">${c.label}</text>
         `;
         dotsHtml += `
           <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#F5E6B8" stroke="#120307" stroke-width="2" />
@@ -1941,8 +1962,8 @@
 
       const pctX = (svgX / 700) * 100;
       const pctY = (svgY / 210) * 100;
-      tooltip.style.left = `clamp(12px, calc(${pctX}% - 55px), calc(100% - 170px))`;
-      tooltip.style.top = `clamp(10px, calc(${pctY}% - 48px), calc(100% - 65px))`;
+      tooltip.style.left = `clamp(10px, calc(${pctX}% - 55px), calc(100% - 165px))`;
+      tooltip.style.top = `clamp(10px, calc(${pctY}% - 48px), calc(100% - 62px))`;
       tooltip.classList.remove('hidden');
     }
 
@@ -1956,4 +1977,4 @@
     drawStockChart();
   </script>
 </body>
-          </html>
+</html>
